@@ -1,0 +1,211 @@
+{
+  "name": "Vc portfolio lead qualifier",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1ed9ab21-73c1-47ab-9df9-1560665f7d82",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1d04d6a-6175-4a0f-a378-d52bcd9059df",
+              "name": "company_name",
+              "value": "demo reality",
+              "type": "string"
+            },
+            {
+              "id": "d5ee6b51-7dc0-4215-8ad6-5fdafabe1733",
+              "name": "industry",
+              "value": "real estate",
+              "type": "string"
+            },
+            {
+              "id": "8d132923-9f2b-45cd-8ce0-7f4994386792",
+              "name": "employee_count",
+              "value": 100,
+              "type": "number"
+            },
+            {
+              "id": "4dcb5530-850d-45cc-8791-71b573092e2f",
+              "name": "expansion_signal",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "a28a23d7-245a-432a-9af2-2a453bd18707",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "df0ec89e-a9cc-4bbd-8f06-68c4093e6a8c",
+              "leftValue": "={{ $json.employee_count }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "9fe08ac1-7e43-4961-91a4-5070943faebd",
+              "leftValue": "={{ $json.industry }}",
+              "rightValue": "real estate",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "af55b901-8196-46f2-9016-ac86b28c8498",
+              "leftValue": "={{ $json.expansion_signal }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "4cd8ded7-bc83-47ce-9bf8-48ebf587da4f",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6922cc01-6603-412d-9cac-0c8a11e16edc",
+              "name": "lead_status",
+              "value": "qualified",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        -96
+      ],
+      "id": "97a93fe5-c5e3-48f4-9610-9d6121a8b748",
+      "name": "Qualified Lead"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6e2317c0-34a9-4544-ad95-fe09f2dc5e99",
+              "name": "lead_status",
+              "value": "not qualified",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        96
+      ],
+      "id": "36ee3d22-6823-4cc7-9f97-1e570e033de9",
+      "name": "Not Qualified lead"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Qualified Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Not Qualified lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "d762ff7a-ff55-47d6-bd3c-09fc8526b88c",
+  "meta": {
+    "instanceId": "8c3174f9ffad3f1a2ca8f98c2423aefadeedf073517da1a0d3b7d62491b4f4f2"
+  },
+  "nodeGroups": [],
+  "id": "CKcllu8gnEOIDv7K",
+  "tags": []
+}
