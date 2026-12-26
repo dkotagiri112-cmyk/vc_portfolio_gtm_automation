@@ -1,0 +1,8 @@
+﻿company_name,industry,employee_count,expansion_signal,account_id
+demo reality,real estate,100,TRUE,101
+demo estate,real estate,20,TRUE,102
+demo manufacturing,manufacturing,75,TRUE,103
+demo properties,real estate,75,FALSE,104
+demo reality,real estate,100,TRUE,101
+demo missing,real estate,,TRUE,105
+demo growth, real estate,50, true ,106
