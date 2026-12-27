@@ -1,0 +1,3 @@
+﻿company_name,industry,employee_count,expansion_signal,account_id,lead_status,lead_priority,lead_score
+demo reality,real estate,100,TRUE,101,qualified,High Priority,100
+demo growth,real estate,50,TRUE,106,qualified,Standard Priority,50
