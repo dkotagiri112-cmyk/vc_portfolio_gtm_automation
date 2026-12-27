@@ -16,3 +16,10 @@ To reproduce, import the latest workflow JSON and update the file selector to yo
 - Removed duplicate records using account IDs.
 - Added qualification and error reasons.
 - Tested 7 input rows: 2 qualified, 3 not qualified, 1 invalid, and 1 duplicate removed.
+## Day 4: Lead Scoring and Sales Shortlist
+- Assigned priority tiers to qualified leads based on employee count.
+- Added a rule-based score capped at 100 and sorted leads by descending score.
+- Exported the ranked shortlist to a CSV for sales review.
+- Verified scores of 100 and 50 for the two qualified leads.
+
+The score represents review priority, not purchase probability.
