@@ -32,3 +32,21 @@ The score represents review priority, not purchase probability.
 
 Next step: automate record lookup and create-or-update logic to prevent duplicates across workflow runs.
 Note: The Day 5 workflow is retained locally because it contains a test-specific CRM record ID. No credentials or private CRM identifiers are published.
+## Day 6 – CRM Upsert and 100-Lead Validation Test
+
+- Implemented HubSpot company upsert using a unique source account ID, eliminating the hardcoded CRM record ID.
+- Added a non-empty account ID check before CRM synchronization.
+- Verified create and update behavior with two fictional companies, then reran the same records without creating duplicates.
+- Tested the lead qualification pipeline using 100 fictional records, including inconsistent formatting, missing or invalid employee counts, and duplicate account IDs.
+
+| Test outcome | Expected | Observed |
+| Input records | 100 | 100 |
+| Invalid records | 20 | 20 |
+| Duplicates removed | 10 | 10 |
+| Qualified leads | 30 | 30 |
+| Not qualified leads | 40 | 40 |
+
+- Exported qualified, not qualified, and invalid records as separate CSV files for sales review and reporting.
+- Synced 30 qualified fictional companies to HubSpot and reran the same batch. The replay returned existing-record updates rather than new records.
+
+**Safety:** The exported workflow has the CRM write node disabled by default. Configure your own HubSpot credential and unique company property before enabling it. This is a rule-based prototype using fictional data; no real outreach was performed.
