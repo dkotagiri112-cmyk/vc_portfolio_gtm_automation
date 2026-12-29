@@ -51,4 +51,4 @@ Note: The Day 5 workflow is retained locally because it contains a test-specific
 
 **Safety:** The exported workflow has the CRM write node disabled by default. Configure your own HubSpot credential and unique company property before enabling it. This is a rule-based prototype using fictional data; no real outreach was performed.
 ## Power BI Dashboard
-Built an interactive Power BI report visualising 30 qualified leads, priority breakdown (10 high, 20 standard), and a ranked sales shortlist. [View dashboard screenshot](qualified-leads-dashboard.png).
+Built an interactive Power BI report visualising 30 qualified leads, priority breakdown (10 high, 20 standard), and a ranked sales shortlist. [View dashboard screenshot](Qualified-leads-dashboard.png).
