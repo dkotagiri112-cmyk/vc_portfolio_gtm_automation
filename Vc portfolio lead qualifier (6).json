@@ -1,0 +1,634 @@
+{
+  "name": "Vc portfolio lead qualifier",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "1ed9ab21-73c1-47ab-9df9-1560665f7d82",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "df0ec89e-a9cc-4bbd-8f06-68c4093e6a8c",
+              "leftValue": "={{ $json.employee_count }}",
+              "rightValue": 50,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "9fe08ac1-7e43-4961-91a4-5070943faebd",
+              "leftValue": "={{ $json.industry }}",
+              "rightValue": "real estate",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "af55b901-8196-46f2-9016-ac86b28c8498",
+              "leftValue": "={{ $json.expansion_signal }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1344,
+        0
+      ],
+      "id": "4cd8ded7-bc83-47ce-9bf8-48ebf587da4f",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6922cc01-6603-412d-9cac-0c8a11e16edc",
+              "name": "lead_status",
+              "value": "qualified",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1568,
+        -96
+      ],
+      "id": "97a93fe5-c5e3-48f4-9610-9d6121a8b748",
+      "name": "Qualified Lead"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6e2317c0-34a9-4544-ad95-fe09f2dc5e99",
+              "name": "lead_status",
+              "value": "not qualified",
+              "type": "string"
+            },
+            {
+              "id": "de81d569-85b6-4171-bdaa-ef87635a10f5",
+              "name": "qualification_reason",
+              "value": "={{ [$json.employee_count < 50 ? 'Employee count below 50' : '', $json.industry !== 'real estate' ? 'Industry mismatch' : '', $json.expansion_signal !== true ? 'No expansion signal' : ''].filter(Boolean).join('; ') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1568,
+        96
+      ],
+      "id": "36ee3d22-6823-4cc7-9f97-1e570e033de9",
+      "name": "Not Qualified lead"
+    },
+    {
+      "parameters": {
+        "fileSelector": "/Users/kd/.n8n-files/day-06-100-leads.csv",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "73d1e118-1b88-4de7-a73d-4c04c8727812",
+      "name": "Read/Write Files from Disk"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "fe87062c-f851-4492-b313-28395398c8d4",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1d04d6a-6175-4a0f-a378-d52bcd9059df",
+              "name": "company_name",
+              "value": "={{ String($json.company_name ?? $json['\\uFEFFcompany_name'] ?? '').trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "d5ee6b51-7dc0-4215-8ad6-5fdafabe1733",
+              "name": "industry",
+              "value": "={{ String($json.industry ?? '').trim().toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "8d132923-9f2b-45cd-8ce0-7f4994386792",
+              "name": "employee_count",
+              "value": "={{ Number($json.employee_count) }}",
+              "type": "number"
+            },
+            {
+              "id": "4dcb5530-850d-45cc-8791-71b573092e2f",
+              "name": "expansion_signal",
+              "value": "={{ String($json.expansion_signal ?? '').trim().toLowerCase() === 'true' }}",
+              "type": "boolean"
+            },
+            {
+              "id": "44f8e649-1d1f-4272-bd71-5ea70499a942",
+              "name": "account_id",
+              "value": "={{ $json.account_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        0
+      ],
+      "id": "a28a23d7-245a-432a-9af2-2a453bd18707",
+      "name": "Normalise lead data"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "1d74a1b1-17de-4a76-98c0-1baa791cb179",
+              "leftValue": "={{ String($json.employee_count ?? '').trim() !== '' && Number.isInteger(Number($json.employee_count)) && Number($json.employee_count) >= 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        672,
+        0
+      ],
+      "id": "3710ec5e-31e2-49a5-8a94-a238db0cf90c",
+      "name": "validate lead data"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "95c20289-1a45-4558-b505-9db5c1a8c0ab",
+              "name": "lead_status",
+              "value": "invaild data ",
+              "type": "string"
+            },
+            {
+              "id": "b4675ef5-01f6-4d1d-84c8-4053cb5a1715",
+              "name": "issue_reason",
+              "value": "missing or invalid ",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        944,
+        144
+      ],
+      "id": "c2ef7c16-d934-4ef1-b911-561a5f72d397",
+      "name": "invaild lead"
+    },
+    {
+      "parameters": {
+        "compare": "selectedFields",
+        "fieldsToCompare": "account_id",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "c15f4fff-7d5a-4945-8db8-5987e29e17bb",
+      "name": "Remove Duplicates"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "03d77b9f-30a3-42a9-9c4d-6a084f57066a",
+              "name": "lead_priority",
+              "value": "={{ $json.employee_count >= 100 ? 'High Priority' : 'Standard Priority' }}",
+              "type": "string"
+            },
+            {
+              "id": "970444c6-699d-4c1a-8139-ef0622b21128",
+              "name": "lead_score",
+              "value": "={{ Math.min($json.employee_count, 100) }} ",
+              "type": "number"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1792,
+        -96
+      ],
+      "id": "d4e7e8d7-9e45-4b61-9875-4d3e7e1df8b6",
+      "name": "priortize qualified leads "
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "lead_score",
+              "order": "descending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        2016,
+        -96
+      ],
+      "id": "21bbc1cb-a2ce-4b4b-8586-1ae3735d8b9a",
+      "name": "Sort"
+    },
+    {
+      "parameters": {
+        "options": {
+          "fileName": "qualified!leads.csv"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        2672,
+        176
+      ],
+      "id": "a7e752f5-22aa-4673-9ad0-84bc6e4d3c2a",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "maxItems": 100
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        2464,
+        -96
+      ],
+      "id": "7ce7f7a9-c921-4c39-816c-3f13cc7d6a24",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        1792,
+        96
+      ],
+      "id": "d34469ae-eb03-4504-a2f0-a2481a895aba",
+      "name": "Convert to File1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        1168,
+        144
+      ],
+      "id": "00d51e3f-77e1-4a3e-8768-81f9eedd2429",
+      "name": "Convert to File2"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "1725baf2-c4c1-492f-9e37-6e7c236e42f0",
+              "leftValue": "={{ String($json.account_id ?? '').trim() !== '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2240,
+        -96
+      ],
+      "id": "41d37aba-b1a3-4c16-bbe3-30af890ead28",
+      "name": "check CRM acc id"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.hubapi.com/crm/objects/2026-09/companies/batch/upsert",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "hubspotAppToken",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ inputs: [{ idProperty: 'gtm_demo_account_id', id: String($json.account_id ?? '').trim(), properties: { gtm_demo_account_id: String($json.account_id ?? '').trim(), name: $json.company_name, description: 'GTM demo | Priority: ' + $json.lead_priority + ' | Score: ' + $json.lead_score } }] }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2688,
+        -96
+      ],
+      "id": "ce25f958-1c0f-4b54-99ab-e65dee0c51c0",
+      "name": "upsert qualified companies",
+      "credentials": {
+        "hubspotAppToken": {
+          "id": "0jetqdtus74JsRXg",
+          "name": "HubSpot Service Key account"
+        }
+      },
+      "disabled": true
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Qualified Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Not Qualified lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "validate lead data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalise lead data": {
+      "main": [
+        [
+          {
+            "node": "Remove Duplicates",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "validate lead data": {
+      "main": [
+        [
+          {
+            "node": "Normalise lead data",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "invaild lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Duplicates": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qualified Lead": {
+      "main": [
+        [
+          {
+            "node": "priortize qualified leads ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "priortize qualified leads ": {
+      "main": [
+        [
+          {
+            "node": "Sort",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sort": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "check CRM acc id",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "upsert qualified companies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Not Qualified lead": {
+      "main": [
+        [
+          {
+            "node": "Convert to File1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "invaild lead": {
+      "main": [
+        [
+          {
+            "node": "Convert to File2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "check CRM acc id": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "upsert qualified companies": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "892a6e04-29ec-4350-84f5-88ac07a59380",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "8c3174f9ffad3f1a2ca8f98c2423aefadeedf073517da1a0d3b7d62491b4f4f2"
+  },
+  "nodeGroups": [],
+  "id": "CKcllu8gnEOIDv7K",
+  "tags": []
+}

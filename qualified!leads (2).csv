@@ -1,0 +1,31 @@
+﻿company_name,industry,employee_count,expansion_signal,account_id,lead_status,lead_priority,lead_score
+Demo Aster Realty,real estate,110,TRUE,1001,qualified,High Priority,100
+Demo Birch Realty,real estate,119,TRUE,1011,qualified,High Priority,100
+Demo Cedar Realty,real estate,128,TRUE,1021,qualified,High Priority,100
+Demo Dune Realty,real estate,137,TRUE,1031,qualified,High Priority,100
+Demo Ember Realty,real estate,146,TRUE,1041,qualified,High Priority,100
+Demo Fern Realty,real estate,155,TRUE,1051,qualified,High Priority,100
+Demo Grove Realty,real estate,164,TRUE,1061,qualified,High Priority,100
+Demo Harbor Realty,real estate,173,TRUE,1071,qualified,High Priority,100
+Demo Indigo Realty,real estate,182,TRUE,1081,qualified,High Priority,100
+Demo Juniper Realty,real estate,191,TRUE,1091,qualified,High Priority,100
+Demo Juniper Property Partners,real estate,92,TRUE,1092,qualified,Standard Priority,92
+Demo Indigo Property Partners,real estate,89,TRUE,1082,qualified,Standard Priority,89
+Demo Harbor Property Partners,real estate,86,TRUE,1072,qualified,Standard Priority,86
+Demo Grove Property Partners,real estate,83,TRUE,1062,qualified,Standard Priority,83
+Demo Fern Property Partners,real estate,80,TRUE,1052,qualified,Standard Priority,80
+Demo Ember Property Partners,real estate,77,TRUE,1042,qualified,Standard Priority,77
+Demo Dune Property Partners,real estate,74,TRUE,1032,qualified,Standard Priority,74
+Demo Cedar Property Partners,real estate,71,TRUE,1022,qualified,Standard Priority,71
+Demo Birch Property Partners,real estate,68,TRUE,1012,qualified,Standard Priority,68
+Demo Aster Property Partners,real estate,65,TRUE,1002,qualified,Standard Priority,65
+Demo Aster Leasing,real estate,50,TRUE,1003,qualified,Standard Priority,50
+Demo Birch Leasing,real estate,50,TRUE,1013,qualified,Standard Priority,50
+Demo Cedar Leasing,real estate,50,TRUE,1023,qualified,Standard Priority,50
+Demo Dune Leasing,real estate,50,TRUE,1033,qualified,Standard Priority,50
+Demo Ember Leasing,real estate,50,TRUE,1043,qualified,Standard Priority,50
+Demo Fern Leasing,real estate,50,TRUE,1053,qualified,Standard Priority,50
+Demo Grove Leasing,real estate,50,TRUE,1063,qualified,Standard Priority,50
+Demo Harbor Leasing,real estate,50,TRUE,1073,qualified,Standard Priority,50
+Demo Indigo Leasing,real estate,50,TRUE,1083,qualified,Standard Priority,50
+Demo Juniper Leasing,real estate,50,TRUE,1093,qualified,Standard Priority,50
